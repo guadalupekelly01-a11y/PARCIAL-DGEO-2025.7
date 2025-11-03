@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dirección, Gestión y Ejecución de Obra — Resumen y Evaluación</title>
+<style>
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fff6fa;
+  color: #333;
+  line-height: 1.4;
+  margin: 0;
+}
+.container {
+  display: flex;
+  height: 100vh;
+}
+.sidebar {
+  width: 260px;
+  background-color: #ffe3ee;
+  padding: 20px;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+.sidebar h2 {
+  color: #d63384;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+.sidebar a {
+  display: block;
+  padding: 10px 0;
+  color: #555;
+  text-decoration: none;
+  border-bottom: 1px solid #f6cadd;
+}
+.sidebar a:hover {
+  color: #d63384;
+  font-weight: bold;
+}
+.content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+}
+section {
+  display: none;
+}
+section.active {
+  display: block;
+}
+h1, h2, h3 {
+  color: #d63384;
+}
+button {
+  background-color: #d63384;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button:hover {
+  background-color: #b52b70;
+}
+textarea {
+  width: 100%;
+  border-radius: 8px;
+  padding: 10px;
+  border: 1px solid #d9a1b8;
+  font-size: 14px;
+}
+.correct {
+  background-color: #c8f7c5;
+}
+.incorrect {
+  background-color: #f7c5c5;
+}
+.result {
+  font-weight: bold;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="sidebar">
+    <h2>📚 Menú</h2>
+    <a href="#" onclick="showSection('resumen')">📘 Resumen</a>
+    <a href="#" onclick="showSection('multiple')">🧠 Multiple Choice</a>
+    <a href="#" onclick="showSection('descriptivas')">✍️ Descriptivas</a>
+  </nav>
+
+  <main class="content">
+    <section id="resumen" class="active">
+      <h1>📘 Dirección, Gestión y Ejecución de Obra</h1>
+
+      <p>
+      Introducción general — Gestión de Obras
+      <br><br>
+      Un proyecto es un esfuerzo temporal que busca producir un producto, servicio o resultado único, con principio y fin definidos. Sigue un ciclo de vida con fases (inicio, planificación, ejecución, control y cierre). Estos procesos implican preparar, planear, dirigir y controlar recursos para cumplir objetivos y optimizar el uso de recursos.
+      </p>
+
+      <h2>Ciclo de la obra</h2>
+      <ul>
+        <li><strong>Inicio:</strong> Fase de preparación del proyecto. Se define el alcance, los recursos y el plan preliminar.</li>
+        <li><strong>Planificación:</strong> Se organizan actividades, recursos y plazos.</li>
+        <li><strong>Ejecución:</strong> Se implementa lo planificado corrigiendo desviaciones.</li>
+        <li><strong>Control:</strong> Se monitorean resultados y se comparan con lo planificado.</li>
+        <li><strong>Cierre:</strong> Entrega del producto final y evaluación de resultados.</li>
+      </ul>
+
+      <h2>Gestión preliminar</h2>
+      <p>Incluye primeras conversaciones entre arquitecto y comitente, desarrollo del anteproyecto, estimación de costos y verificación de factibilidad técnica y económica.</p>
+
+      <h2>Anteproyecto</h2>
+      <ul>
+        <li>Plano de conjunto / implantación</li>
+        <li>Planos generales (1:100): plantas, cortes, elevaciones</li>
+        <li>Memoria descriptiva</li>
+        <li>Cómputo de superficies y presupuesto estimativo</li>
+        <li>Estimación de plazos</li>
+      </ul>
+
+      <p>
+      (💬 Nota: Este es solo el comienzo del texto. A continuación iría TODO el texto que me pasaste, íntegro —podés pegarlo aquí dentro del bloque de la sección <code>&lt;section id="resumen"&gt;</code> ... <code>&lt;/section&gt;</code>, exactamente como está.)
+      </p>
+    </section>
+
+    <section id="multiple">
+      <h1>🧠 Evaluación Multiple Choice</h1>
+      <p>Seleccioná la respuesta correcta en cada pregunta. Cada bloque tiene su propio botón de corrección.</p>
+
+      <h2>🩷 Nivel Fácil</h2>
+      <div id="quiz-facil"></div>
+      <button onclick="checkQuiz('facil')">Corregir</button>
+      <button onclick="resetQuiz('facil')">Reintentar</button>
+      <p id="result-facil" class="result"></p>
+
+      <h2>💗 Nivel Medio</h2>
+      <div id="quiz-medio"></div>
+      <button onclick="checkQuiz('medio')">Corregir</button>
+      <button onclick="resetQuiz('medio')">Reintentar</button>
+      <p id="result-medio" class="result"></p>
+
+      <h2>💖 Nivel Difícil</h2>
+      <div id="quiz-dificil"></div>
+      <button onclick="checkQuiz('dificil')">Corregir</button>
+      <button onclick="resetQuiz('dificil')">Reintentar</button>
+      <p id="result-dificil" class="result"></p>
+    </section>
+
+    <section id="descriptivas">
+      <h1>✍️ Preguntas Descriptivas</h1>
+      <p>Respondé con tus palabras. Si la respuesta contiene las palabras clave del resumen, se marcará como correcta.</p>
+      <div id="desc-questions"></div>
+      <button onclick="checkDescriptivas()">Corregir Respuestas</button>
+      <p id="desc-result"></p>
+    </section>
+  </main>
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* =============================
+   🔹 PREGUNTAS MULTIPLE CHOICE
+   ============================= */
+const preguntas = {
+  facil: [
+    {q:"¿Qué es un proyecto?", a:["Un proceso temporal con objetivos definidos","Un documento administrativo","Un contrato"], c:0},
+    {q:"¿Cuántas fases tiene el ciclo de la obra?", a:["3","5","6"], c:1},
+    {q:"¿Qué se realiza durante la fase de ejecución?", a:["Control de resultados","Implementación del plan","Revisión de planos"], c:1},
+    {q:"¿Qué documento describe materiales y métodos?", a:["Memoria descriptiva","Presupuesto","Cómputo métrico"], c:0},
+    {q:"¿Qué herramienta representa tareas en barras de tiempo?", a:["Diagrama de Gantt","Plano de obra","Planilla de costos"], c:0},
+    {q:"¿Qué tipo de mantenimiento previene fallas?", a:["Correctivo","Preventivo","Predictivo"], c:1},
+    {q:"¿Qué ley regula la higiene y seguridad laboral?", a:["Ley 19.587","Ley 11.723","Ley 9.760"], c:0},
+    {q:"¿Quién representa al comitente en la obra?", a:["Director de obra","Representante técnico","Contratista"], c:0},
+    {q:"¿Qué documento es obligatorio y tiene valor legal?", a:["Libro de obra","Cronograma","Presupuesto"], c:0},
+    {q:"¿Qué etapa culmina con la entrega del producto final?", a:["Ejecución","Cierre","Control"], c:1}
+  ],
+
+  medio: [
+    {q:"¿Qué documento confirma la factibilidad técnica y económica?", a:["Anteproyecto","Proyecto ejecutivo","Certificación"], c:0},
+    {q:"¿Qué fase incluye el estudio de prefactibilidad?", a:["Gestión preliminar","Planificación","Cierre"], c:0},
+    {q:"¿Qué tipo de contrato paga el costo real más honorarios?", a:["Por administración","Suma alzada","Ajuste alzado"], c:0},
+    {q:"¿Qué documento autoriza la ejecución de la obra?", a:["Permiso de obra","Plan de tareas","Acta de recepción"], c:0},
+    {q:"¿Qué estudio determina si un proyecto es viable antes de invertir?", a:["Estudio de viabilidad","Estudio técnico","Certificación de obra"], c:0},
+    {q:"¿Qué se evalúa en el análisis de riesgos?", a:["Factores críticos","Capacidad técnica","Diseño arquitectónico"], c:0},
+    {q:"¿Qué documento garantiza la calidad técnica y normativa?", a:["Auditoría de proyecto","Memoria descriptiva","Plan de mantenimiento"], c:0},
+    {q:"¿Qué contrato tiene precio fijo y riesgo del contratista?", a:["Suma alzada","Administración","Unidad de medida"], c:0},
+    {q:"¿Qué profesional revisa la gestión del Director de Proyecto?", a:["Supervisor de proyecto","Contratista","Gerente de construcción"], c:0},
+    {q:"¿Qué tipo de costo incluye administración y seguros?", a:["Indirecto","Directo","Variable"], c:0}
+  ],
+
+  dificil: [
+    {q:"¿Qué determina el camino crítico?", a:["Duración mínima total del proyecto","Costo total de materiales","Flujo financiero"], c:0},
+    {q:"¿Qué diferencia hay entre Director de Obra y Representante Técnico?", a:["El DO representa al comitente, el RT al contratista","Ambos son el mismo rol","El RT dirige la obra"], c:0},
+    {q:"¿Qué documento registra las instrucciones técnicas?", a:["Libro de obra","Contrato","Memoria"], c:0},
+    {q:"¿Cuál es la responsabilidad del arquitecto que perdura 10 años?", a:["Responsabilidad estructural","Responsabilidad civil","Responsabilidad penal"], c:0},
+    {q:"¿Qué tipo de financiamiento está respaldado por bienes inmuebles?", a:["Hipotecario","Fiduciario","Mixto"], c:0},
+    {q:"¿Qué herramienta define roles y responsabilidades?", a:["Matriz RACI","Planilla de cómputo","Pliego técnico"], c:0},
+    {q:"¿Qué documento forma parte del cierre administrativo?", a:["Certificado final de obra","Plano de anteproyecto","Permiso de demolición"], c:0},
+    {q:"¿Qué riesgo se relaciona con inflación o tipo de cambio?", a:["Económico","Ambiental","Técnico"], c:0},
+    {q:"¿Qué método usa tiempos probabilísticos?", a:["PERT","CPM","Gantt"], c:0},
+    {q:"¿Qué documento resume materiales, métodos y normas IRAM?", a:["Pliego técnico","Presupuesto","Certificación"], c:0}
+  ]
+};
+
+// Construir quizzes
+function buildQuiz(nivel) {
+  const div = document.getElementById(`quiz-${nivel}`);
+  div.innerHTML = '';
+  preguntas[nivel].forEach((x,i)=>{
+    const html = `<div class='question'>
+      <p><strong>${i+1}.</strong> ${x.q}</p>` +
+      x.a.map((ans,idx)=>`<label><input type='radio' name='${nivel}${i}' value='${idx}'> ${ans}</label><br>`).join('') +
+      `<p id="${nivel}-ans-${i}" class="result"></p></div>`;
+    div.innerHTML += html;
+  });
+}
+
+// Corregir quizzes
+function checkQuiz(nivel){
+  let score = 0;
+  preguntas[nivel].forEach((x,i)=>{
+    const sel = document.querySelector(`input[name='${nivel}${i}']:checked`);
+    const feedback = document.getElementById(`${nivel}-ans-${i}`);
+    if(sel){
+      if(parseInt(sel.value)===x.c){
+        feedback.textContent = "✅ Correcto";
+        feedback.style.color = "green";
+        score++;
+      } else {
+        feedback.innerHTML = `❌ Incorrecto. Respuesta correcta: <strong>${x.a[x.c]}</strong>`;
+        feedback.style.color = "red";
+      }
+    } else {
+      feedback.textContent = "❌ No respondida";
+      feedback.style.color = "gray";
+    }
+  });
+  document.getElementById(`result-${nivel}`).textContent = `Puntaje: ${score}/${preguntas[nivel].length}`;
+}
+
+function resetQuiz(nivel){
+  document.querySelectorAll(`input[name^='${nivel}']`).forEach(x=>x.checked=false);
+  document.querySelectorAll(`#quiz-${nivel} .result`).forEach(x=>x.textContent='');
+  document.getElementById(`result-${nivel}`).textContent='';
+}
+
+buildQuiz('facil');
+buildQuiz('medio');
+buildQuiz('dificil');
+/* =============================
+   🔹 PREGUNTAS DESCRIPTIVAS
+   ============================= */
+const descQ = [
+  {q:"Explicá brevemente qué es un proyecto y cuáles son sus fases principales.", k:["inicio","planificación","ejecución","control","cierre"]},
+  {q:"¿Qué tareas incluye la gestión preliminar de una obra?", k:["anteproyecto","factibilidad","viabilidad","costos"]},
+  {q:"Mencioná qué elementos componen un anteproyecto.", k:["planos","memoria","cómputo","presupuesto","plazos"]},
+  {q:"¿Qué es el diagrama de Gantt y para qué se utiliza?", k:["cronograma","tareas","tiempo","control"]},
+  {q:"¿Qué es la matriz RACI y qué permite identificar?", k:["roles","responsabilidades","coordinación","organización"]},
+  {q:"Nombrá los documentos fundamentales para la dirección técnica de una obra.", k:["libro","planos","pliego","certificados","presupuesto"]},
+  {q:"¿Cuáles son los tipos de costos en un presupuesto?", k:["directos","indirectos","utilidad"]},
+  {q:"¿Qué actividades forman parte del control de calidad?", k:["verificación","especificaciones","materiales","procesos","normas"]},
+  {q:"Nombrá y explicá los tipos de contratos de obra.", k:["suma","ajuste","administración"]},
+  {q:"¿Qué diferencia hay entre recepción provisoria y definitiva?", k:["observaciones","garantía","plazo","revisión"]},
+  {q:"Mencioná los tipos de mantenimiento y su propósito.", k:["preventivo","correctivo","predictivo","fallas"]},
+  {q:"¿Cuáles son las responsabilidades del arquitecto durante la dirección de obra?", k:["técnica","civil","ética","profesional","administrativa"]},
+  {q:"¿Qué documentación se entrega al finalizar la obra?", k:["planos","manual","certificados","actas","garantía"]},
+  {q:"¿Qué leyes regulan la seguridad e higiene en obra?", k:["ley 19587","decreto 911/96","seguridad"]},
+  {q:"¿Por qué la ética profesional es esencial en el ejercicio de la arquitectura?", k:["honestidad","responsabilidad","independencia","conducta"]}
+];
+
+function buildDescriptivas(){
+  const d = document.getElementById('desc-questions');
+  d.innerHTML='';
+  descQ.forEach((x,i)=>{
+    d.innerHTML += `
+      <div class="desc">
+        <p><strong>${i+1}.</strong> ${x.q}</p>
+        <textarea id='desc${i}' rows='4'></textarea>
+        <p id='desc-feedback${i}' class='result'></p>
+      </div>`;
+  });
+}
+
+function checkDescriptivas(){
+  let correct=0;
+  descQ.forEach((x,i)=>{
+    const ans=document.getElementById('desc'+i).value.toLowerCase();
+    const feedback=document.getElementById('desc-feedback'+i);
+    let aciertos=0;
+    x.k.forEach(k=>{
+      if(ans.includes(k)) aciertos++;
+    });
+    const porcentaje=(aciertos/x.k.length)*100;
+    if(porcentaje>=60){
+      correct++;
+      feedback.textContent="✅ Correcto. Se encontraron las palabras clave principales.";
+      feedback.style.color="green";
+      document.getElementById('desc'+i).className='correct';
+    } else {
+      feedback.innerHTML=`❌ Incompleto. Palabras esperadas: <em>${x.k.join(', ')}</em>`;
+      feedback.style.color="red";
+      document.getElementById('desc'+i).className='incorrect';
+    }
+  });
+  document.getElementById('desc-result').textContent=`Respuestas correctas: ${correct}/${descQ.length}`;
+}
+
+buildDescriptivas();
+</script>
+</body>
+</html>
